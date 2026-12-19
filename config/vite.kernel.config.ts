@@ -51,7 +51,8 @@ export default defineConfig({
     },
     rollupOptions: {
       external,
-      treeshake: { moduleSideEffects: (id: string, isExternal: boolean) => !isExternal && effects.has(id) },
+      // Vite uses forward slashes even on Windows. effectModules uses native paths.
+      treeshake: { moduleSideEffects: (id: string, isExternal: boolean) => !isExternal && effects.has(path.normalize(id)) },
       output: { preserveModules: true, preserveModulesRoot: 'src', entryFileNames: '[name].js' },
     },
   },
