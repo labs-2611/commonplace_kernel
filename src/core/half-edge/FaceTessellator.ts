@@ -123,7 +123,8 @@ export function flatFill(mesh: HalfEdgeMesh, face: Face, deviation: ChordDeviati
     const ax = Math.abs(normal.x), ay = Math.abs(normal.y), az = Math.abs(normal.z);
     for (const p of points) {
         if (ax > ay && ax > az) flatCoordinates.push(p.y, p.z);
-        else if (ay > ax && ay > az) flatCoordinates.push(p.x, p.z);
+        // With x ruled out, y also wins the x/y tie above z.
+        else if (ay > az) flatCoordinates.push(p.x, p.z);
         else flatCoordinates.push(p.x, p.y);
     }
     // Hole starts in VERTEX units; none: earcut runs as without holes.
